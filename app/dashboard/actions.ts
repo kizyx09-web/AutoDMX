@@ -32,7 +32,7 @@ export async function savePostAutomation(input: AutomationInput) {
     throw new Error('Account not found.');
   }
 
-  // Check'); for existing automation for this specific post
+  // check for existing automation for this specific post
   const { data: existingAutomation } = await supabase
     .from('automations')
     .select('id')

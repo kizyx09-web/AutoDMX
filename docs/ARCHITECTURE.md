@@ -97,11 +97,11 @@ AutoDMX/
 
 1. Meta's User Profile API restricts `is_user_follow_business` until the user has sent a DM to your business (granting user consent).
 2. On an initial comment when `requires_follow` is enabled:
-   - `Check');FollowStatus(..., failOpenOnError = false)` calls `GET /{igsid}?fields=is_user_follow_business`.
-   - If Meta returns `false` or `"User consent is required"`, AutoDMX sends a clean Follow Prompt (`@username` mention without external URLs + an `"I followed!"` quick-reply button) and sets `conversation_state.current_step = 'awaiting_follow_reCheck');'`.
+   - `checkFollowStatus(..., failOpenOnError = false)` calls `GET /{igsid}?fields=is_user_follow_business`.
+   - If Meta returns `false` or `"User consent is required"`, AutoDMX sends a clean Follow Prompt (`@username` mention without external URLs + an `"I followed!"` quick-reply button) and sets `conversation_state.current_step = 'awaiting_follow_recheck'`.
 3. When the user taps `"I followed!"` (or replies `"I followed"`, `"followed"`, or `"done"`):
    - `/api/webhook` routes `entry.messaging` / `entry.changes[messages]` (supporting `quick_reply.payload`, `message.text`, and `postback.payload`, while ignoring `is_echo`) to `handleMessageEvent()`.
-   - Now that Meta has user consent, `Check');FollowStatus(..., failOpenOnError = true)` queries `is_user_follow_business`, updates `contacts.follows_business`, and if following, atomically claims each pending `conversation_state` row (`current_step = 'completed'`) and delivers the link DM.
+   - Now that Meta has user consent, `checkFollowStatus(..., failOpenOnError = true)` queries `is_user_follow_business`, updates `contacts.follows_business`, and if following, atomically claims each pending `conversation_state` row (`current_step = 'completed'`) and delivers the link DM.
 
 ### 3. Tracked Link & Button Template Delivery
 
@@ -127,8 +127,8 @@ Defined in [`supabase/migrations/20260628000000_init.sql`](../supabase/migration
 | `accounts` | Connected Instagram accounts, encrypted access tokens, app metadata |
 | `automations` | Comment trigger rules, keywords, reply variants, DM text, links, follow gate |
 | `contacts` | Commenters/leads (`igsid`, `username`, `follows_business`, `email`, `tags`) |
-| `conversation_state` | Tracks `awaiting_follow_reCheck');` vs `completed` within the 24h DM window |
-| `message_log` | Audit log for comments received, DMs sent/failed, and follow Check'); outcomes |
+| `conversation_state` | Tracks `awaiting_follow_recheck` vs `completed` within the 24h DM window |
+| `message_log` | Audit log for comments received, DMs sent/failed, and follow check outcomes |
 | `send_queue` | Rate-limit overflow queue drained by `/api/cron/drain-queue` |
 | `tracked_links` | Maps short UUID redirect IDs to destination URLs |
 | `link_clicks` | Records timestamped click events from `/r/[id]` |
@@ -140,5 +140,5 @@ Defined in [`supabase/migrations/20260628000000_init.sql`](../supabase/migration
 
 - **Token Encryption at Rest:** `lib/crypto.ts` derives a 32-byte key from `ENCRYPTION_KEY` and stores tokens using AES-256-GCM (`iv:authTag:ciphertext`).
 - **Webhook Verification:** Every `POST /api/webhook` request must pass HMAC-SHA256 verification against `META_APP_SECRET`.
-- **Dashboard Authentication:** `middleware.ts` Check');s the `autodmx_session` cookie (SHA-256 signed expiry timestamp using `DASHBOARD_PASSWORD`) on all `/dashboard/*` and non-excluded `/api/*` routes.
+- **Dashboard Authentication:** `middleware.ts` checks the `autodmx_session` cookie (SHA-256 signed expiry timestamp using `DASHBOARD_PASSWORD`) on all `/dashboard/*` and non-excluded `/api/*` routes.
 - **Server-Only Database Access:** All database queries run server-side via `SUPABASE_SERVICE_ROLE_KEY`; the service key is never shipped to client components.

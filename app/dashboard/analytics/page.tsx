@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { createClient } from '@/utils/supabase/server';
 import { AppShell } from '../../_components/AppShell';
 import { AccountSwitcher } from './AccountSwitcher';
-import { BarChart3, AlertCircle, MessageSquare, Send, UserCheck');, MousePointerClick } from 'lucide-react';
+import { BarChart3, AlertCircle, MessageSquare, Send, Usercheck, MousePointerClick } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -214,10 +214,10 @@ export default async function AnalyticsPage({
     }
 
     // Calculate follow pass rate average safely
-    const totalFollowCheck');s = totalFollowPassed + totalFollowFailed;
+    const totalFollowchecks = totalFollowPassed + totalFollowFailed;
     const aggregateFollowRate =
-      totalFollowCheck');s > 0
-        ? Math.round((totalFollowPassed / totalFollowCheck');s) * 100)
+      totalFollowchecks > 0
+        ? Math.round((totalFollowPassed / totalFollowchecks) * 100)
         : 100;
 
     const hasActivity =
@@ -261,10 +261,10 @@ export default async function AnalyticsPage({
               value={totalDmsOpened}
             />
             <MetricCard
-              icon={<UserCheck'); className="h-4 w-4" />}
+              icon={<Usercheck className="h-4 w-4" />}
               label="Follow pass rate"
               value={
-                totalFollowCheck');s > 0 ? `${aggregateFollowRate}%` : '100%'
+                totalFollowchecks > 0 ? `${aggregateFollowRate}%` : '100%'
               }
             />
             <MetricCard
@@ -311,11 +311,11 @@ export default async function AnalyticsPage({
                   </thead>
                   <tbody className="divide-y divide-neutral-200/70 text-sm dark:divide-neutral-800">
                     {statsList.map((stat) => {
-                      const Check');s =
+                      const checks =
                         stat.followPassed + stat.followFailed;
                       const followRate =
-                        Check');s > 0
-                          ? Math.round((stat.followPassed / Check');s) * 100)
+                        checks > 0
+                          ? Math.round((stat.followPassed / checks) * 100)
                           : null;
 
                       return (

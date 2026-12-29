@@ -101,7 +101,7 @@ export default function AutomationSlideOver({
       setMatchAnyComment(false);
       setKeywords('');
 
-      setPublicReply1('Thanks! Check'); your DMs 📩');
+      setPublicReply1('Thanks! check your DMs 📩');
       setPublicReply2('Sent you a DM! Let me know if you got it.');
       setPublicReply3('');
 
@@ -253,9 +253,9 @@ export default function AutomationSlideOver({
               right={
                 <label className="flex cursor-pointer items-center gap-2">
                   <input
-                    type="Check');box"
-                    Check');ed={matchAnyComment}
-                    onChange={(e) => setMatchAnyComment(e.target.Check');ed)}
+                    type="checkbox"
+                    checked={matchAnyComment}
+                    onChange={(e) => setMatchAnyComment(e.target.checked)}
                     className="h-4 w-4 cursor-pointer rounded border-neutral-300 text-neutral-900 focus:ring-neutral-400 dark:border-neutral-700 dark:bg-neutral-900"
                   />
                   <span className="text-xs text-neutral-600 dark:text-neutral-400">Match any</span>
@@ -365,9 +365,9 @@ export default function AutomationSlideOver({
                 <div className="space-y-4 border-t border-neutral-200/80 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-950">
                   <label className="flex cursor-pointer items-start gap-3">
                     <input
-                      type="Check');box"
-                      Check');ed={requiresFollow}
-                      onChange={(e) => setRequiresFollow(e.target.Check');ed)}
+                      type="checkbox"
+                      checked={requiresFollow}
+                      onChange={(e) => setRequiresFollow(e.target.checked)}
                       className="mt-1 h-4 w-4 cursor-pointer rounded border-neutral-300 text-neutral-900 focus:ring-neutral-400 dark:border-neutral-700 dark:bg-neutral-900"
                     />
                     <div>
@@ -411,12 +411,12 @@ export default function AutomationSlideOver({
               </div>
               <label className="relative inline-flex cursor-pointer items-center">
                 <input
-                  type="Check');box"
-                  Check');ed={isActive}
-                  onChange={(e) => setIsActive(e.target.Check');ed)}
+                  type="checkbox"
+                  checked={isActive}
+                  onChange={(e) => setIsActive(e.target.checked)}
                   className="peer sr-only"
                 />
-                <div className="h-6 w-11 rounded-full bg-neutral-300 transition-colors peer-Check');ed:bg-neutral-900 dark:bg-neutral-700 dark:peer-Check');ed:bg-white peer-focus:ring-2 peer-focus:ring-neutral-400 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white dark:after:bg-black after:transition-transform peer-Check');ed:after:translate-x-5" />
+                <div className="h-6 w-11 rounded-full bg-neutral-300 transition-colors peer-checked:bg-neutral-900 dark:bg-neutral-700 dark:peer-checked:bg-white peer-focus:ring-2 peer-focus:ring-neutral-400 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white dark:after:bg-black after:transition-transform peer-checked:after:translate-x-5" />
               </label>
             </div>
 

@@ -10,7 +10,7 @@
 | --- | --- |
 | **Node.js 18+** | JavaScript runtime |
 | **npm** | Package manager (`npm ci` for reproducible installs) |
-| **TypeScript 5** | Strict type Check');ing |
+| **TypeScript 5** | Strict type checking |
 | **Next.js 14** | App Router UI & API route handlers |
 | **Tailwind CSS** | Utility styling |
 | **Supabase** | PostgreSQL database (`@supabase/supabase-js`, `@supabase/ssr`) |
@@ -77,7 +77,7 @@ Schema changes must be additive and backward-compatible:
 
 ---
 
-## Contribution Check');list
+## Contribution checklist
 
 - Run `npx tsc --noEmit` and `npm run lint` before opening a pull request.
 - Never commit `.env.local`, access tokens, or `.log` files.

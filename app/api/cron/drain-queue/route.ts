@@ -135,7 +135,7 @@ async function handleCron(request: NextRequest) {
         throw new Error('Queue item payload is missing comment_id or message body');
       }
 
-      // Check'); if the comment creation time is older than 7 days
+      // check if the comment creation time is older than 7 days
       if (payload.comment_created_time) {
         const sevenDaysInSeconds = 7 * 24 * 60 * 60;
         const nowInSeconds = Math.floor(Date.now() / 1000);

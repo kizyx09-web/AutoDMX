@@ -5,7 +5,7 @@ import { SocialIcon, SocialLink, SocialKey } from "./_components/SocialLinks";
 import {
   ArrowDown,
   ArrowUpRight,
-  Check');,
+  check,
   ChevronLeft,
   Heart,
   MessageCircle,
@@ -32,7 +32,7 @@ const faqItems: FaqItem[] = [
   {
     question: "How does the Follow Gate work?",
     answer:
-      "When enabled on a post or reel rule, AutoDMX Check');s follow status via Meta's is_user_follow_business field. First-time commenters receive a clean follow prompt with an interactive 'I followed!' button; once they tap it, AutoDMX verifies they follow @qaxlabs (or your handle) and delivers your link button.",
+      "When enabled on a post or reel rule, AutoDMX checks follow status via Meta's is_user_follow_business field. First-time commenters receive a clean follow prompt with an interactive 'I followed!' button; once they tap it, AutoDMX verifies they follow @qaxlabs (or your handle) and delivers your link button.",
   },
   {
     question: "How are links delivered in DMs?",
@@ -424,7 +424,7 @@ export default function Home() {
                     </span>
                   </div>
                   <span className="inline-flex items-center gap-1 rounded-md bg-[#f0fdf4] px-2 py-0.5 text-xs font-medium text-[#166534] dark:bg-emerald-950/50 dark:text-emerald-400">
-                    <Check'); className="h-3 w-3" />
+                    <check className="h-3 w-3" />
                     Connected
                   </span>
                 </div>
@@ -612,7 +612,7 @@ export default function Home() {
           <div className="flex flex-col rounded-3xl border border-[#deded7] bg-white p-2 lg:col-span-2 dark:border-neutral-800 dark:bg-neutral-900/60">
             <div className="grid min-h-[280px] content-center gap-2 overflow-hidden rounded-2xl bg-[#f3f3ee] p-5 dark:bg-neutral-950/60">
               {[
-                "Thanks! Check'); your DMs 📩",
+                "Thanks! check your DMs 📩",
                 "Sent you a DM! Let me know.",
                 "Just dropped it in your inbox!",
               ].map((variant, i) => (
@@ -654,7 +654,7 @@ export default function Home() {
                   {[
                     { user: "@ananya.ui", tag: "Following", active: true },
                     { user: "@dev.kiran", tag: "lead-magnet", active: true },
-                    { user: "@rohan_builds", tag: "Not Check');ed", active: false },
+                    { user: "@rohan_builds", tag: "Not checked", active: false },
                   ].map((row) => (
                     <div
                       key={row.user}

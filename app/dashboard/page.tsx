@@ -35,7 +35,7 @@ function getInstagramSyncMessage(apiError: string) {
   return {
     title: 'Failed to sync with Instagram',
     body: 'Instagram could not return your latest posts and reels right now.',
-    action: 'Check'); credentials',
+    action: 'check credentials',
   };
 }
 

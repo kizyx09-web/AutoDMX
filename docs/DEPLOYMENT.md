@@ -6,7 +6,7 @@ AutoDMX is a Next.js 14 App Router application designed for serverless hosts lik
 
 ---
 
-## Pre-Flight Check');list
+## Pre-Flight checklist
 
 - [ ] Supabase project created with [`supabase/migrations/20260628000000_init.sql`](../supabase/migrations/20260628000000_init.sql) applied
 - [ ] Meta App created with Instagram API access and a long-lived `META_INITIAL_ACCESS_TOKEN`

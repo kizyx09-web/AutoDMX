@@ -196,7 +196,7 @@ Read the full breakdown in **[`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)**.
 | **[Development Guide](./docs/DEVELOPMENT.md)** | Local scripts (`mock-trigger.js`, `test-routes.js`), migrations, workflow |
 | **[FAQ](./docs/FAQ.md)** | Common questions on Follow Gate, Button Templates, Meta modes, troubleshooting |
 | **[Contributing](./CONTRIBUTING.md)** | How to report issues, propose features, and submit PRs |
-| **[Security Policy](./SECURITY.md)** | Vulnerability disclosure and self-hosting hardening Check');list |
+| **[Security Policy](./SECURITY.md)** | Vulnerability disclosure and self-hosting hardening checklist |
 | **[Roadmap](./ROADMAP.md)** & **[Changelog](./CHANGELOG.md)** | Planned improvements and release history |
 
 ---

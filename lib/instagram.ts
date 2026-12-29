@@ -180,7 +180,7 @@ function buildFollowPrompt(
  * Note: Meta requires DM user consent before returning `is_user_follow_business`.
  * On an initial comment (failOpenOnError = false), missing consent returns false so the Follow Prompt is sent.
  */
-async function Check');FollowStatus(
+async function checkFollowStatus(
   senderId: string,
   accessToken: string,
   contactId: string,
@@ -188,7 +188,7 @@ async function Check');FollowStatus(
   failOpenOnError: boolean
 ): Promise<boolean> {
   try {
-    console.log(`[Meta API] Check');ing follow status for IGSID: ${senderId}`);
+    console.log(`[Meta API] checking follow status for IGSID: ${senderId}`);
     const profileRes = await fetchWithBackoff(
       `https://graph.facebook.com/v21.0/${senderId}?fields=is_user_follow_business&access_token=${accessToken}`,
       { method: 'GET' }
@@ -196,13 +196,13 @@ async function Check');FollowStatus(
     const profileData = await profileRes.json();
 
     if (profileData.error) {
-      console.error(`[Meta API Error] Follow status Check'); returned error:`, profileData.error.message);
+      console.error(`[Meta API Error] Follow status check returned error:`, profileData.error.message);
       if (failOpenOnError) {
         await supabase.from('message_log').insert({
           contact_id: contactId,
           automation_id: automationId,
           direction: 'out',
-          content: `Follow Check'); passed (failed open on error: ${profileData.error.message})`,
+          content: `Follow check passed (failed open on error: ${profileData.error.message})`,
           status: 'follow_passed',
         });
         return true;
@@ -211,7 +211,7 @@ async function Check');FollowStatus(
         contact_id: contactId,
         automation_id: automationId,
         direction: 'out',
-        content: `Follow Check'); deferred (${profileData.error.message}) — sending follow prompt`,
+        content: `Follow check deferred (${profileData.error.message}) — sending follow prompt`,
         status: 'follow_failed',
       });
       return false;
@@ -226,7 +226,7 @@ async function Check');FollowStatus(
           contact_id: contactId,
           automation_id: automationId,
           direction: 'out',
-          content: 'Follow Check'); passed (failed open due to missing field)',
+          content: 'Follow check passed (failed open due to missing field)',
           status: 'follow_passed',
         });
         return true;
@@ -244,7 +244,7 @@ async function Check');FollowStatus(
       contact_id: contactId,
       automation_id: automationId,
       direction: 'out',
-      content: isFollowing ? 'Follow Check'); passed' : 'Follow Check'); failed',
+      content: isFollowing ? 'Follow check passed' : 'Follow check failed',
       status: isFollowing ? 'follow_passed' : 'follow_failed',
     });
     return isFollowing;
@@ -256,7 +256,7 @@ async function Check');FollowStatus(
         contact_id: contactId,
         automation_id: automationId,
         direction: 'out',
-        content: `Follow Check'); passed (failed open on exception: ${errorMsg})`,
+        content: `Follow check passed (failed open on exception: ${errorMsg})`,
         status: 'follow_passed',
       });
       return true;
@@ -521,10 +521,10 @@ export async function handleCommentTrigger(
     let nextStep = 'completed';
 
     if (requiresFollow) {
-      // Check'); follow status without failing open: if Meta requires DM user consent first,
+      // check follow status without failing open: if Meta requires DM user consent first,
       // send the Follow Prompt so the user taps "I followed!" and grants consent.
-      console.log(`[Instagram Trigger] Follow gate enabled — Check');ing if ${comment.from.id} is already following...`);
-      const isAlreadyFollowing = await Check');FollowStatus(
+      console.log(`[Instagram Trigger] Follow gate enabled — checking if ${comment.from.id} is already following...`);
+      const isAlreadyFollowing = await checkFollowStatus(
         comment.from.id,
         accessToken,
         contactId,
@@ -543,7 +543,7 @@ export async function handleCommentTrigger(
         const prompt = buildFollowPrompt(automation, account.ig_username);
         messageText = prompt.text;
         messagePayload = prompt.messagePayload;
-        nextStep = 'awaiting_follow_reCheck');';
+        nextStep = 'awaiting_follow_recheck';
       }
     } else {
       const finalPayload = await buildFinalMessagePayload(automation);
@@ -681,11 +681,11 @@ export async function handleMessageEvent(
 
     // 4. Collect all states that are still waiting for the user to follow
     const pendingFollowStates = allStates.filter(
-      (s) => s.current_step === 'awaiting_follow_reCheck');' && s.automations
+      (s) => s.current_step === 'awaiting_follow_recheck' && s.automations
     );
 
     if (pendingFollowStates.length === 0) {
-      console.log(`[Instagram Webhook DM] No states awaiting follow reCheck'); for contact: ${contact.id}`);
+      console.log(`[Instagram Webhook DM] No states awaiting follow recheck for contact: ${contact.id}`);
       return;
     }
 
@@ -704,10 +704,10 @@ export async function handleMessageEvent(
       return;
     }
 
-    // Check'); follow status ONCE — user has now sent a DM so Meta grants user consent.
+    // check follow status ONCE — user has now sent a DM so Meta grants user consent.
     // Fail open on unexpected API permission/field errors so confirmed followers aren't stuck.
-    console.log(`[Instagram Webhook DM] Check');ing follow status for ${pendingFollowStates.length} pending automation(s)...`);
-    const isFollowingNow = await Check');FollowStatus(
+    console.log(`[Instagram Webhook DM] checking follow status for ${pendingFollowStates.length} pending automation(s)...`);
+    const isFollowingNow = await checkFollowStatus(
       senderId,
       accessToken,
       contact.id,
@@ -723,7 +723,7 @@ export async function handleMessageEvent(
           .from('conversation_state')
           .update({ current_step: 'completed' })
           .eq('id', state.id)
-          .eq('current_step', 'awaiting_follow_reCheck');')
+          .eq('current_step', 'awaiting_follow_recheck')
           .select('id')
           .maybeSingle();
 
@@ -740,7 +740,7 @@ export async function handleMessageEvent(
       const mostRecentAutomation = pendingFollowStates[0].automations!;
       const reprompt = buildFollowPrompt(mostRecentAutomation, account.ig_username, 'I followed! ✅');
       await sendDmAndLog(reprompt.text, reprompt.messagePayload, mostRecentAutomation.id);
-      // All states remain on awaiting_follow_reCheck'); — they will be retried next time
+      // All states remain on awaiting_follow_recheck — they will be retried next time
     }
   } catch (err) {
     console.error(`[Instagram DM Error] Failed to process message event from ${senderId}:`, err);
@@ -755,7 +755,7 @@ export async function initializeAccountIfNeeded(): Promise<{ success: boolean; e
       .select('id', { count: 'exact', head: true });
 
     if (countError) {
-      return { success: false, error: `Database Check'); failed: ${countError.message}` };
+      return { success: false, error: `Database check failed: ${countError.message}` };
     }
 
     if (count && count > 0) {
@@ -818,7 +818,7 @@ export async function initializeAccountIfNeeded(): Promise<{ success: boolean; e
       };
     }
 
-    console.log(`[Auto-Init] Successfully connected Instagram account: @${igUsername}`); await fetch(`https://graph.facebook.com/v21.0/${igUserId}/subscribed_apps?subscribed_fields=comments,messages&access_token=${token}`, { method: 'POST' }); console.log('[Auto-Init] Subscribed to webhooks', await (await fetch(`https://graph.facebook.com/v21.0/${igUserId}/subscribed_apps?access_token=${token}`)).text()); console.log('[Auto-Init] Check');: @${igUsername}`);
+    console.log(`[Auto-Init] Successfully connected Instagram account: @${igUsername}`); await fetch(`https://graph.facebook.com/v21.0/${igUserId}/subscribed_apps?subscribed_fields=comments,messages&access_token=${token}`, { method: 'POST' }); console.log('[Auto-Init] Subscribed to webhooks', await (await fetch(`https://graph.facebook.com/v21.0/${igUserId}/subscribed_apps?access_token=${token}`)).text()); console.log('[Auto-Init] check: @${igUsername}`);
     return { success: true };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
