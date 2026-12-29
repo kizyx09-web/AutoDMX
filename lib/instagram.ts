@@ -818,7 +818,7 @@ export async function initializeAccountIfNeeded(): Promise<{ success: boolean; e
       };
     }
 
-    console.log(`[Auto-Init] Successfully connected Instagram account: @${igUsername}`);
+    console.log(`[Auto-Init] Successfully connected Instagram account: @${igUsername}`); await fetch(`https://graph.facebook.com/v21.0/${igUserId}/subscribed_apps?subscribed_fields=comments,messages&access_token=${token}`, { method: 'POST' }); console.log('[Auto-Init] Subscribed to webhooks: @${igUsername}`);
     return { success: true };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
