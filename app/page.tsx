@@ -424,7 +424,7 @@ export default function Home() {
                     </span>
                   </div>
                   <span className="inline-flex items-center gap-1 rounded-md bg-[#f0fdf4] px-2 py-0.5 text-xs font-medium text-[#166534] dark:bg-emerald-950/50 dark:text-emerald-400">
-                    <check className="h-3 w-3" />
+                    <Check className="h-3 w-3" />
                     Connected
                   </span>
                 </div>
