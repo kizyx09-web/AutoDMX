@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { createClient } from '@/utils/supabase/server';
 import { AppShell } from '../../_components/AppShell';
 import { AccountSwitcher } from './AccountSwitcher';
-import { BarChart3, AlertCircle, MessageSquare, Send, Usercheck, MousePointerClick } from 'lucide-react';
+import { BarChart3, AlertCircle, MessageSquare, Send, UserCheck, MousePointerClick } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -261,7 +261,7 @@ export default async function AnalyticsPage({
               value={totalDmsOpened}
             />
             <MetricCard
-              icon={<Usercheck className="h-4 w-4" />}
+              icon={<UserCheck className="h-4 w-4" />}
               label="Follow pass rate"
               value={
                 totalFollowchecks > 0 ? `${aggregateFollowRate}%` : '100%'
