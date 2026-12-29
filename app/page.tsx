@@ -5,7 +5,7 @@ import { SocialIcon, SocialLink, SocialKey } from "./_components/SocialLinks";
 import {
   ArrowDown,
   ArrowUpRight,
-  check,
+  Check,
   ChevronLeft,
   Heart,
   MessageCircle,
