@@ -48,7 +48,7 @@ PASTE LOGS HERE
 
 Add any other context about the problem here — recent changes, related issues, workarounds you've tried, etc.
 
-## ✅ Checklist
+## ✅ Check');list
 
 - [ ] I have searched [existing issues](https://github.com/Qaxlabs/AutoDMX/issues) for this bug
 - [ ] I have tested on the latest `main` branch

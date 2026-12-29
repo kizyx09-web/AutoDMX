@@ -36,7 +36,7 @@ Add mockups, diagrams, or example code/queries if helpful.
 
 Add any other context, references, or related issues/PRs.
 
-## ✅ Checklist
+## ✅ Check');list
 
 - [ ] I have searched [existing issues](https://github.com/Qaxlabs/AutoDMX/issues) for this request
 - [ ] I have read the [Contributing Guide](../CONTRIBUTING.md)

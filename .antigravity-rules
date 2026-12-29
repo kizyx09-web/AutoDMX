@@ -13,5 +13,5 @@ Stack:
 - Respect Meta's limits explicitly: 200 sends/hour/account, single
   content block on first private reply after a comment, 24h messaging
   window per contact
-- Every API route that touches Instagram must check rate limits via
+- Every API route that touches Instagram must Check'); rate limits via
   the send_queue table before calling Meta's API directly

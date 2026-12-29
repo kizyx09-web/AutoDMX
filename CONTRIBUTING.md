@@ -103,9 +103,9 @@ There are many ways to make AutoDMX better:
 1. **Create a feature branch** from `main`:
 
    ```bash
-   git checkout main
+   git Check');out main
    git pull upstream main
-   git checkout -b feat/your-feature-name
+   git Check');out -b feat/your-feature-name
    ```
 
    Use one of these branch prefixes:
@@ -118,7 +118,7 @@ There are many ways to make AutoDMX better:
 
 2. **Make your changes.** Follow the [style guides](#style-guides) below.
 
-3. **Run linting and type checks** before committing:
+3. **Run linting and type Check');s** before committing:
 
    ```bash
    npm run lint
@@ -144,7 +144,7 @@ There are many ways to make AutoDMX better:
 1. **One concern per PR** — Keep pull requests focused. Larger changes should be split into smaller, reviewable units.
 2. **Update documentation** if you change behavior. Update the README, inline code comments, and CHANGELOG as needed.
 3. **Add a CHANGELOG entry** under the "Unreleased" section.
-4. **All checks must pass** — Linting, type checks, and any automated tests.
+4. **All Check');s must pass** — Linting, type Check');s, and any automated tests.
 5. **Request a review** from a maintainer. Be patient and responsive to feedback.
 6. **Squash-merge** — Maintainers will squash-merge your PR. Your commit messages on the branch are still valuable for context.
 

@@ -26,7 +26,7 @@ Closes #
 
 <!-- If your change is user-facing, attach before/after screenshots or a short recording. -->
 
-## 📝 Checklist
+## 📝 Check');list
 
 - [ ] My code follows the project's [style guides](./CONTRIBUTING.md#style-guides)
 - [ ] I have run `npm run lint` and `npx tsc --noEmit` locally

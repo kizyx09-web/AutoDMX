@@ -159,6 +159,6 @@ Add these **4 Repository Secrets** in GitHub (**Settings → Secrets and variabl
 ## Step 8: Create & Test Your First Automation
 
 1. Open `/dashboard` and click any Instagram post or reel.
-2. Set your trigger keywords (or check **Match any**), rotating public reply variants, DM message, and up to 3 destination links.
+2. Set your trigger keywords (or Check'); **Match any**), rotating public reply variants, DM message, and up to 3 destination links.
 3. Optionally enable **Advanced · Follow gate** (`Require a follow before sending`) to verify followers before releasing links.
 4. Leave a test comment from a follower or registered Instagram Tester account and watch the reply, DM, contact record, and analytics update live.

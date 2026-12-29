@@ -22,7 +22,7 @@ Describe the improvement. Be specific — what should it say instead?
 
 Why is this improvement valuable? Is something unclear, missing, or out of date?
 
-## ✅ Checklist
+## ✅ Check');list
 
 - [ ] I have searched existing issues/PRs for this improvement
 - [ ] I am willing to submit a PR for this change

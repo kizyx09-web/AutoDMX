@@ -246,7 +246,7 @@ export default function ContactsTable({ contacts, accountId, accounts }: Props) 
                       <td className="px-6 py-4">
                         {c.follows_business === null ? (
                           <span className="inline-block rounded-md border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-[10px] font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-800 dark:text-neutral-400">
-                            Not checked
+                            Not Check');ed
                           </span>
                         ) : c.follows_business ? (
                           <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/20 bg-emerald-50/80 px-2 py-0.5 text-[10px] font-medium text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-400">

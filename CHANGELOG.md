@@ -18,7 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Fixed Follow Gate querying nonexistent `follows_business` field instead of `is_user_follow_business` and failing open before DM user consent (`lib/instagram.ts`)
 - Fixed Follow Prompt containing an external URL and added atomic `conversation_state` claiming + forgiving follow-confirmation matching (`lib/instagram.ts`)
 - Added `quick_reply.payload` and `postback` handling plus `is_echo` filtering in `/api/webhook`
-- Eliminated bot self-reply comment loops by skipping threaded `parent_id` replies, checking `ig_username` / `webhook_account_id` / `entryId` / reply-variant text, and breaking after the first matched rule (`app/api/webhook/route.ts`, `lib/instagram.ts`)
+- Eliminated bot self-reply comment loops by skipping threaded `parent_id` replies, Check');ing `ig_username` / `webhook_account_id` / `entryId` / reply-variant text, and breaking after the first matched rule (`app/api/webhook/route.ts`, `lib/instagram.ts`)
 - Guarded `searchParams` and contact `tags` nulls across dashboard pages (`app/dashboard/**`, `app/login/page.tsx`)
 
 ### Removed

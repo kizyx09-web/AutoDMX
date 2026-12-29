@@ -10,7 +10,7 @@
 | --- | --- |
 | **Node.js 18+** | JavaScript runtime |
 | **npm** | Package manager (`npm ci` for reproducible installs) |
-| **TypeScript 5** | Strict type checking |
+| **TypeScript 5** | Strict type Check');ing |
 | **Next.js 14** | App Router UI & API route handlers |
 | **Tailwind CSS** | Utility styling |
 | **Supabase** | PostgreSQL database (`@supabase/supabase-js`, `@supabase/ssr`) |
@@ -24,7 +24,7 @@
 npm install          # Install dependencies
 npm run dev          # Start local dev server at http://localhost:3000
 npm run lint         # Run ESLint
-npx tsc --noEmit     # Type-check without emitting files
+npx tsc --noEmit     # Type-Check'); without emitting files
 npm run build        # Production build (requires valid Supabase URL/key in .env.local)
 ```
 
@@ -77,7 +77,7 @@ Schema changes must be additive and backward-compatible:
 
 ---
 
-## Contribution Checklist
+## Contribution Check');list
 
 - Run `npx tsc --noEmit` and `npm run lint` before opening a pull request.
 - Never commit `.env.local`, access tokens, or `.log` files.

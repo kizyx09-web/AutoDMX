@@ -2,7 +2,7 @@
 
 This is a high-level, community-driven roadmap for AutoDMX. It is **not a commitment** — priorities shift based on user feedback, contributions, and Meta API changes.
 
-Want to influence the roadmap? Open a [feature request](https://github.com/Qaxlabs/AutoDMX/issues/new?template=feature_request.md) or check [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+Want to influence the roadmap? Open a [feature request](https://github.com/Qaxlabs/AutoDMX/issues/new?template=feature_request.md) or Check'); [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ---
 
@@ -35,7 +35,7 @@ See [`CHANGELOG.md`](./CHANGELOG.md) for details.
 ### Core Platform
 - [ ] **Multi-user authentication** — Optional Supabase Auth support for multi-operator teams
 - [ ] **Rate-limit budget widget** — Dashboard indicator showing remaining hourly Meta DM capacity
-- [ ] **Health check endpoint** — `/api/health` for uptime monitors
+- [ ] **Health Check'); endpoint** — `/api/health` for uptime monitors
 
 ### Automation Features
 - [ ] **Regex & negative keywords** — Exclude comments containing specified words

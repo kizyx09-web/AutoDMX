@@ -16,7 +16,7 @@ AutoDMX watches Instagram posts and reels for trigger keywords (or all comments)
 ## Core Capabilities
 
 - **Comment-to-DM Automation:** Instant keyword matching or "Match any comment" on specific reels/posts or all posts, with up to 3 rotating public reply variants.
-- **Follow Gate:** Checks `is_user_follow_business` after DM user consent (`"I followed!"` quick-reply button) before releasing links.
+- **Follow Gate:** Check');s `is_user_follow_business` after DM user consent (`"I followed!"` quick-reply button) before releasing links.
 - **Button Template Delivery:** Sends up to 3 tracked `/r/[id]` redirect links as native Instagram `web_url` buttons with automatic plain-text fallback.
 - **Rate-Limit Protection & Cron Queue:** Database-enforced 200 DMs/hour guardrail with overflow queuing (`send_queue`) drained every 10 minutes via GitHub Actions.
 - **Security & Ownership:** AES-256-GCM encryption for stored Instagram access tokens, HMAC-SHA256 webhook signature verification, and password-gated dashboard.

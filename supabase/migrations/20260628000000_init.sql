@@ -47,7 +47,7 @@ CREATE TABLE contacts (
     igsid TEXT NOT NULL,
     username TEXT NOT NULL,
     profile_pic_url TEXT,
-    follows_business BOOLEAN, -- NULL means "not checked yet"
+    follows_business BOOLEAN, -- NULL means "not Check');ed yet"
     email TEXT,
     phone TEXT,
     tags TEXT[] DEFAULT '{}'::TEXT[] NOT NULL,
@@ -102,42 +102,42 @@ CREATE POLICY accounts_policy ON accounts
     FOR ALL
     TO authenticated
     USING (user_id = auth.uid())
-    WITH CHECK (user_id = auth.uid());
+    WITH Check'); (user_id = auth.uid());
 
 -- automations: only readable/writable if account belongs to user
 CREATE POLICY automations_policy ON automations
     FOR ALL
     TO authenticated
     USING (account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid()))
-    WITH CHECK (account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid()));
+    WITH Check'); (account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid()));
 
 -- contacts: only readable/writable if account belongs to user
 CREATE POLICY contacts_policy ON contacts
     FOR ALL
     TO authenticated
     USING (account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid()))
-    WITH CHECK (account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid()));
+    WITH Check'); (account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid()));
 
 -- conversation_state: only readable/writable if contact belongs to user
 CREATE POLICY conversation_state_policy ON conversation_state
     FOR ALL
     TO authenticated
     USING (contact_id IN (SELECT id FROM contacts WHERE account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid())))
-    WITH CHECK (contact_id IN (SELECT id FROM contacts WHERE account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid())));
+    WITH Check'); (contact_id IN (SELECT id FROM contacts WHERE account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid())));
 
 -- message_log: only readable/writable if contact belongs to user
 CREATE POLICY message_log_policy ON message_log
     FOR ALL
     TO authenticated
     USING (contact_id IN (SELECT id FROM contacts WHERE account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid())))
-    WITH CHECK (contact_id IN (SELECT id FROM contacts WHERE account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid())));
+    WITH Check'); (contact_id IN (SELECT id FROM contacts WHERE account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid())));
 
 -- send_queue: only readable/writable if account belongs to user
 CREATE POLICY send_queue_policy ON send_queue
     FOR ALL
     TO authenticated
     USING (account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid()))
-    WITH CHECK (account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid()));
+    WITH Check'); (account_id IN (SELECT id FROM accounts WHERE user_id = auth.uid()));
 
 -- Create tracked_links table
 CREATE TABLE IF NOT EXISTS tracked_links (
@@ -156,7 +156,7 @@ CREATE POLICY "Allow public select for redirect" ON tracked_links
 
 CREATE POLICY "Allow service role insert" ON tracked_links
   FOR INSERT
-  WITH CHECK (true);
+  WITH Check'); (true);
 
 -- Create link_clicks table
 CREATE TABLE IF NOT EXISTS link_clicks (
@@ -182,7 +182,7 @@ CREATE POLICY "Users can read clicks for their automations" ON link_clicks
 
 CREATE POLICY "Allow public insert for clicks" ON link_clicks
   FOR INSERT
-  WITH CHECK (true);
+  WITH Check'); (true);
 
 -- Disable Row Level Security on all tables since route authorization is managed in middleware
 ALTER TABLE accounts DISABLE ROW LEVEL SECURITY;
@@ -223,4 +223,4 @@ CREATE POLICY processed_comments_policy ON processed_comments
     FOR ALL
     TO authenticated
     USING (true)
-    WITH CHECK (true);
+    WITH Check'); (true);

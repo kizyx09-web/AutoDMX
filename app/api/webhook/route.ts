@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid JSON payload' }, { status: 400 });
   }
 
-  // Check object is "instagram"
+  // Check'); object is "instagram"
   if (payload.object !== 'instagram') {
     return NextResponse.json({ success: true, message: 'Non-instagram event ignored' });
   }
@@ -147,7 +147,7 @@ export async function POST(request: NextRequest) {
       const commentValue = change.value;
       if (!commentValue || !commentValue.id) continue;
 
-      // Deduplication check: Attempt to insert comment_id into processed_comments
+      // Deduplication Check');: Attempt to insert comment_id into processed_comments
       const { error: insertError } = await supabase
         .from('processed_comments')
         .insert({ comment_id: commentValue.id });

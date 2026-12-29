@@ -5,7 +5,7 @@
 ## General
 
 ### What is AutoDMX?
-AutoDMX is an **open-source, self-hosted Instagram comment-to-DM automation platform** built by [Qaxlabs](https://github.com/Qaxlabs). When someone comments a matching keyword on a post or reel, AutoDMX replies publicly, optionally checks if they follow your account, and delivers tracked links via DM.
+AutoDMX is an **open-source, self-hosted Instagram comment-to-DM automation platform** built by [Qaxlabs](https://github.com/Qaxlabs). When someone comments a matching keyword on a post or reel, AutoDMX replies publicly, optionally Check');s if they follow your account, and delivers tracked links via DM.
 
 ### Is AutoDMX free?
 Yes. AutoDMX is released under the [MIT License](../LICENSE) with zero subscriber tiers or feature paywalls. You only pay for your own hosting and Supabase plan (both have free tiers to get started).
