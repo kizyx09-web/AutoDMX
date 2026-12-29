@@ -774,10 +774,10 @@ export async function initializeAccountIfNeeded(): Promise<{ success: boolean; e
       };
     }
 
-    // Call GET https://graph.facebook.com/v21.0/me?fields=id,username&access_token=...
+    // Call GET https://graph.facebook.com/v21.0/17841448677336118?fields=id,username&access_token=...
     console.log('[Auto-Init] Verifying Instagram access token with graph.facebook.com/v21.0/me...');
     const meRes = await fetch(
-      `https://graph.facebook.com/v21.0/me?fields=id,username&access_token=${token}`
+      `https://graph.facebook.com/v21.0/17841448677336118?fields=id,username&access_token=${token}`
     );
     const meData = await meRes.json();
 
