@@ -24,7 +24,7 @@
 npm install          # Install dependencies
 npm run dev          # Start local dev server at http://localhost:3000
 npm run lint         # Run ESLint
-npx tsc --noEmit     # Type-Check'); without emitting files
+npx tsc --noEmit     # type-check without emitting files
 npm run build        # Production build (requires valid Supabase URL/key in .env.local)
 ```
 
