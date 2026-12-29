@@ -190,7 +190,7 @@ async function checkFollowStatus(
   try {
     console.log(`[Meta API] Checking follow status for IGSID: ${senderId}`);
     const profileRes = await fetchWithBackoff(
-      `https://graph.instagram.com/v21.0/${senderId}?fields=is_user_follow_business&access_token=${accessToken}`,
+      `https://graph.facebook.com/v21.0/${senderId}?fields=is_user_follow_business&access_token=${accessToken}`,
       { method: 'GET' }
     );
     const profileData = await profileRes.json();
@@ -282,7 +282,7 @@ async function dispatchInstagramDm(params: {
 
   const sendRequest = async (msgObj: Record<string, unknown>) => {
     const res = await fetchWithBackoff(
-      `https://graph.instagram.com/v21.0/${igUserId}/messages`,
+      `https://graph.facebook.com/v21.0/${igUserId}/messages`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -445,7 +445,7 @@ export async function handleCommentTrigger(
       console.log(`[Meta API] Posting public reply variant: "${randomReply}" to comment ${comment.id}`);
 
       const replyRes = await fetchWithBackoff(
-        `https://graph.instagram.com/v21.0/${comment.id}/replies`,
+        `https://graph.facebook.com/v21.0/${comment.id}/replies`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -774,10 +774,10 @@ export async function initializeAccountIfNeeded(): Promise<{ success: boolean; e
       };
     }
 
-    // Call GET https://graph.instagram.com/v21.0/me?fields=id,username&access_token=...
-    console.log('[Auto-Init] Verifying Instagram access token with graph.instagram.com/v21.0/me...');
+    // Call GET https://graph.facebook.com/v21.0/me?fields=id,username&access_token=...
+    console.log('[Auto-Init] Verifying Instagram access token with graph.facebook.com/v21.0/me...');
     const meRes = await fetch(
-      `https://graph.instagram.com/v21.0/me?fields=id,username&access_token=${token}`
+      `https://graph.facebook.com/v21.0/me?fields=id,username&access_token=${token}`
     );
     const meData = await meRes.json();
 

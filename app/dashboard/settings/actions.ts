@@ -46,7 +46,7 @@ export async function refreshInstagramCredentials(formData: FormData) {
     redirectWithError('Instagram account not found.');
   }
 
-  const meUrl = new URL('https://graph.instagram.com/v21.0/me');
+  const meUrl = new URL('https://graph.facebook.com/v21.0/me');
   meUrl.searchParams.set('fields', 'id,username');
   meUrl.searchParams.set('access_token', token);
 
